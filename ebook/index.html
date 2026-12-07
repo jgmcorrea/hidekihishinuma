@@ -521,9 +521,30 @@
   <script>
     // Repassa as UTMs e parâmetros do anúncio (utm_*, src, sck, fbclid...) para o checkout da Hotmart,
     // para a venda aparecer com a origem certa nos relatórios.
+    // Também marca a origem da venda em src e sck, que aparecem na exportação da Hotmart:
+    // ?origem=aula (link usado nas aulas) -> aula; anúncio da Meta -> meta; Google -> google; resto -> site.
+    // A origem fica guardada no navegador por 30 dias, para quem volta depois sem o parâmetro.
     (function () {
-      var params = window.location.search.replace(/^\?/, '');
-      if (!params) return;
+      var q = new URLSearchParams(window.location.search);
+      var origem = (q.get('origem') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (!origem) {
+        var us = (q.get('utm_source') || '').toLowerCase();
+        if (q.get('fbclid') || us === 'meta' || us === 'facebook' || us === 'instagram' || us === 'fb' || us === 'ig') origem = 'meta';
+        else if (q.get('gclid') || us === 'google') origem = 'google';
+      }
+      var KEY = 'hh_origem';
+      try {
+        if (origem) localStorage.setItem(KEY, JSON.stringify({v: origem, t: Date.now()}));
+        else {
+          var salvo = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (salvo && Date.now() - salvo.t < 30 * 864e5) origem = salvo.v;
+        }
+      } catch (e) {}
+      if (!origem) origem = 'site';
+      q.delete('origem');
+      if (!q.has('src')) q.set('src', origem);
+      if (!q.has('sck')) q.set('sck', origem);
+      var params = q.toString();
       document.querySelectorAll('a.checkout-link').forEach(function (a) {
         a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + params;
       });
