@@ -287,8 +287,15 @@ footer{background:var(--primary-dark);color:#94a3b8;text-align:center;font-size:
   gAds=sessionStorage.getItem('origem_clinica')==='google_ads';
  }catch(e){}
  if(gAds){
-  var msgG=encodeURIComponent('Olá! Vi o anúncio no Google e quero agendar um atendimento na clínica.');
-  document.querySelectorAll('.js-wa').forEach(function(a){a.href='https://wa.me/5547999120021?text='+msgG;});
+  document.querySelectorAll('.js-wa').forEach(function(a){
+   try{
+    var u=new URL(a.href),t=u.searchParams.get('text')||'';
+    if(t.indexOf('Google')===-1){
+     t=t.indexOf('Olá! Quero agendar')===0?t.replace('Olá! Quero agendar','Olá! Vi o anúncio no Google e quero agendar'):'Olá! Vi o anúncio no Google. '+t;
+     a.href='https://wa.me/5547999120021?text='+encodeURIComponent(t);
+    }
+   }catch(e){}
+  });
  }
  document.querySelectorAll('.js-wa').forEach(function(a){a.addEventListener('click',function(){
   if(typeof gtag==='function'){gtag('event','clique_whatsapp_clinica',{event_category:'clinica'});gtag('event','conversion',{send_to:'AW-460887907/Kr1wCOPkur8dEOOu4tsB',value:1.0,currency:'BRL'});}
