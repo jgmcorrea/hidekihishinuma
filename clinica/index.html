@@ -279,6 +279,17 @@ footer{background:var(--primary-dark);color:#94a3b8;text-align:center;font-size:
   e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel(e.getAttribute('data-r'));}});
  });
  sel('lombar');
+ // Visita vinda do anuncio do Google (gclid/gbraid/wbraid ou utm_source=google): troca a frase do WhatsApp
+ var gAds=false;
+ try{
+  var q=new URLSearchParams(location.search);
+  if(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||(q.get('utm_source')||'').toLowerCase()==='google'){sessionStorage.setItem('origem_clinica','google_ads');}
+  gAds=sessionStorage.getItem('origem_clinica')==='google_ads';
+ }catch(e){}
+ if(gAds){
+  var msgG=encodeURIComponent('Olá! Vi o anúncio no Google e quero agendar um atendimento na clínica.');
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href='https://wa.me/5547999120021?text='+msgG;});
+ }
  document.querySelectorAll('.js-wa').forEach(function(a){a.addEventListener('click',function(){
   if(typeof gtag==='function'){gtag('event','clique_whatsapp_clinica',{event_category:'clinica'});gtag('event','conversion',{send_to:'AW-460887907/Kr1wCOPkur8dEOOu4tsB',value:1.0,currency:'BRL'});}
  });});
