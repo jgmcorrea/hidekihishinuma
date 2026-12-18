@@ -97,9 +97,15 @@ footer{background:var(--primary-dark);color:#94a3b8;text-align:center;font-size:
 .author-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}.author-tags span{border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:.3rem .85rem;font-size:.9rem;color:#e2e8f0}
 @media(max-width:960px){.map-grid,.two-col,.price-row{grid-template-columns:1fr;gap:2rem}.steps5{grid-template-columns:1fr 1fr}.difs{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}.body-svg{max-width:420px}.hero-actions .btn-ghost{width:100%}}
 @media(max-width:560px){.steps5,.difs{grid-template-columns:1fr}}
+.festas{background:var(--accent);color:var(--primary-dark);font-size:.98rem;line-height:1.45;padding:.8rem 0;text-align:center}.festas strong{font-weight:700}.festas .container{max-width:980px}
 </style>
 </head>
 <body>
+
+<div class="festas" id="aviso-festas" role="note">
+ <div class="container"><strong>Fim de ano:</strong> a clínica atende com hora marcada de 21 a 24/12 e de 28 a 31/12, das 8h às 19h. Fechada nos feriados de 25/12 e 01/01. A partir de 04/01, horário normal.</div>
+</div>
+<script>if(Date.now()>=Date.parse('2027-01-04T00:00:00-03:00')){var af=document.getElementById('aviso-festas');if(af)af.remove();}</script>
 
 <header>
  <div class="container">
