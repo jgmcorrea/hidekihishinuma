@@ -18,6 +18,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+    <meta name="theme-color" content="#EDC85E">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -958,6 +959,68 @@
             .modules ul { padding: 0 16px 18px; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+        /* ═══════════════════════════════════════
+           PALETA DO LOGO DA ESCOLA HISHINUMA
+           Anel do logo: amarelo #F1DE6B e #EDC85E, laranja #E9A76C, coral #E8836C
+        ═══════════════════════════════════════ */
+        :root {
+            --logo-yellow-light: #F1DE6B; --logo-yellow: #EDC85E; --logo-orange: #E9A76C; --logo-coral: #E8836C;
+            --action: #BF3F2B; --action-dark: #9E2F1E; --brown: #3A1D12;
+            --warm-cream: #FFFFFF; --section-warm: #FFF3D1; --deep-charcoal: var(--brown); --section-dark: var(--brown);
+            --warm-sand: var(--logo-orange); --warm-sand-light: var(--logo-yellow); --warm-sand-dark: #A63A1F;
+            --quick-green: var(--action); --quick-green-dark: var(--action-dark);
+            --text-primary: var(--brown); --text-secondary: #5E3B2C; --text-light: #7A5444;
+        }
+        .cta-btn:hover { box-shadow: 0 12px 32px rgba(191, 63, 43, 0.35); }
+        .cta-btn:focus-visible, summary:focus-visible, .faq-question:focus-visible, a:focus-visible { outline-color: var(--brown); }
+
+        .hero { background: linear-gradient(135deg, var(--logo-yellow-light) 0%, var(--logo-yellow) 38%, var(--logo-orange) 74%, var(--logo-coral) 100%); }
+        .hero::before { background: radial-gradient(ellipse 55% 60% at 15% 20%, rgba(255,255,255,0.35) 0%, transparent 70%); }
+        .hero::after { border: 26px solid rgba(255, 255, 255, 0.16); }
+        .hero-content, .hero h1 { color: var(--brown); }
+        .hero h1 em { color: #952715; }
+        .hero-badge { background: rgba(255,255,255,0.6); border-color: rgba(58,29,18,0.2); color: var(--brown); }
+        .hero-badge::before { background: var(--action); }
+        .hero-text, .hero-price, .hero-stat-label { color: var(--brown); }
+        .hero-price strong { color: #952715; }
+        .hero-stats { border-top-color: rgba(58,29,18,0.25); }
+        .hero-stat-number { color: var(--brown); }
+        .hero-photo { border: 6px solid #FFFFFF; box-shadow: 0 24px 60px rgba(90, 36, 18, 0.3); }
+
+        .for-who-card { background: #FFF8E6; border-color: var(--logo-yellow); }
+        .for-who-icon { background: linear-gradient(135deg, var(--logo-yellow-light), var(--logo-coral)); }
+        .for-who-icon svg { stroke: var(--brown); }
+        .benefits-list li, .modules details, .module-card, .faq-item { border-color: rgba(233, 153, 109, 0.35); }
+        .modules details { border-left-color: var(--logo-coral); background: #FFFCF5; }
+        .modules li::before { background: var(--logo-coral); }
+        .module-card { border-top-color: var(--logo-orange); background: #FFFCF5; }
+
+        .objections { background: linear-gradient(120deg, var(--logo-orange), var(--logo-coral)); color: var(--brown); }
+        .objections .section-title, .objections .section-label, .nr1 p { color: var(--brown); }
+
+        .bio { background: #FDE9DC !important; }
+        .bio-photo-wrapper::before { background: var(--logo-coral); opacity: 0.55; }
+        .bio-credential { background: #FFFFFF; }
+
+        .pricing { background: linear-gradient(135deg, var(--logo-yellow-light), var(--logo-yellow) 45%, var(--logo-orange)); color: var(--brown); }
+        .pricing .section-title, .pricing .section-label { color: var(--brown); }
+        .pricing-card { background: #FFFFFF; border-color: transparent; box-shadow: 0 24px 60px rgba(90, 36, 18, 0.22); }
+        .pricing-card::before { height: 6px; background: linear-gradient(90deg, var(--logo-yellow), var(--logo-orange), var(--logo-coral)); }
+        .pricing-old, .pricing-installment, .pricing-cash, .pricing-guarantee { color: var(--text-secondary); }
+        .pricing-value { color: var(--action); }
+        .pricing-features li { color: var(--brown); }
+        .pricing-features li svg { stroke: var(--action); }
+        .pricing-guarantee { border-top-color: rgba(58,29,18,0.15); }
+
+        .faq { background: #FFF8E6; }
+        .faq-question svg { stroke: var(--action); }
+        .final-cta, .other-courses { background: #FDE9DC; }
+        .footer { background: #5A2415; color: rgba(255,255,255,0.85); }
+        .footer strong { color: #FFFFFF; }
+        .footer a { color: var(--logo-yellow); }
+        .footer a:hover { color: var(--logo-yellow-light); }
+        @media (max-width: 992px) { .hero { background: linear-gradient(170deg, var(--logo-yellow-light) 0%, var(--logo-yellow) 45%, var(--logo-orange) 78%, var(--logo-coral) 100%); } }
     </style>
 
     <!-- Pixel da Meta e Google (os mesmos da página da Massagem Relaxante).
