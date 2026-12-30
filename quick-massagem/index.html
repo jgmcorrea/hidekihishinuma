@@ -166,7 +166,7 @@
         .checks li::before { content: ''; position: absolute; left: 3px; top: 4px; width: 5px; height: 11px; border: solid var(--ouro); border-width: 0 2px 2px 0; transform: rotate(40deg); }
         .btn-cheio { display: flex; width: 100%; margin-top: 24px; }
         .oferta .obs { font-size: .88rem; color: var(--cinza); text-align: center; margin-top: 14px; }
-        .obs a { text-decoration: none; }
+        .obs a { text-decoration: none; white-space: nowrap; }
 
         .perguntas { max-width: 868px; }
         .perguntas > .rotulo, .perguntas > h2 { text-align: center; margin-left: auto; margin-right: auto; }
@@ -213,9 +213,11 @@
         }
         @media (max-width: 640px) {
             .container { padding: 0 20px; }
-            .topo p { font-size: .75rem; line-height: 1.45; }
+            .topo .container { padding-top: 11px; padding-bottom: 11px; gap: 12px; }
+            .topo p { font-size: .72rem; line-height: 1.4; }
             .marca { gap: 10px; }
-            .topo .marca span { font-size: .62rem; letter-spacing: .08em; }
+            .topo .marca strong { font-size: .98rem; white-space: nowrap; }
+            .topo .marca span { font-size: .58rem; letter-spacing: .06em; white-space: nowrap; }
             .rotulo { font-size: .72rem; letter-spacing: .14em; }
             .intro { font-size: 1.05rem; }
             .abas, .cartoes, .avaliacoes, .aulas-grid, .outros { grid-template-columns: minmax(0,1fr); }
