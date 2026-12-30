@@ -126,30 +126,6 @@
         }
         .cta-whatsapp:hover { background: #1EBE57; box-shadow: 0 12px 32px rgba(37, 211, 102, 0.35); }
 
-        /* ── FLOATING WHATSAPP ── */
-        .floating-whatsapp {
-            position: fixed;
-            bottom: 28px;
-            right: 28px;
-            z-index: 1000;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
-            transition: var(--transition);
-            animation: pulse-whatsapp 2s infinite;
-        }
-        .floating-whatsapp:hover { transform: scale(1.1); }
-        .floating-whatsapp svg { width: 32px; height: 32px; fill: white; }
-        @keyframes pulse-whatsapp {
-            0%, 100% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4); }
-            50% { box-shadow: 0 6px 36px rgba(37, 211, 102, 0.65); }
-        }
-
         /* ═══════════════════════════════════════
            HERO
         ═══════════════════════════════════════ */
@@ -881,8 +857,6 @@
             .cta-btn { width: 100%; padding: 16px 20px; font-size: 0.88rem; }
             .final-cta-buttons { flex-direction: column; align-items: center; }
 
-            .floating-whatsapp { bottom: 16px; right: 16px; width: 52px; height: 52px; }
-            .floating-whatsapp svg { width: 26px; height: 26px; }
 
             .faq-question { font-size: 0.92rem; padding: 18px 20px; }
             .faq-answer-inner { padding: 0 20px 18px; }
@@ -929,11 +903,6 @@ src="https://www.facebook.com/tr?id=1824393802082220&ev=PageView&noscript=1"
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
-
-    <!-- ══ FLOATING WHATSAPP ══ -->
-    <a href="https://wa.me/5547999120021?text=Quero%20saber%20mais%20do%20curso%20de%20massagem%20relaxante%20profissional" target="_blank" class="floating-whatsapp" aria-label="Fale pelo WhatsApp">
-        <svg viewBox="0 0 32 32"><path d="M16 3C8.832 3 3 8.832 3 16c0 2.295.6 4.529 1.738 6.504L3 29l6.672-1.703A12.94 12.94 0 0016 29c7.168 0 13-5.832 13-13S23.168 3 16 3zm0 23.75c-2.086 0-4.133-.574-5.91-1.66l-.424-.25-4.395 1.125 1.172-4.277-.277-.44A10.706 10.706 0 014.25 16c0-6.48 5.27-11.75 11.75-11.75S27.75 9.52 27.75 16 22.48 26.75 16 26.75zm6.45-8.8c-.352-.177-2.086-1.03-2.41-1.148-.324-.117-.56-.176-.795.177-.235.352-.914 1.148-1.12 1.383-.207.235-.414.266-.766.09-.352-.177-1.488-.548-2.836-1.75-1.047-.934-1.754-2.09-1.96-2.441-.207-.352-.022-.543.155-.718.16-.158.352-.41.528-.617.176-.207.235-.352.352-.59.117-.235.059-.442-.03-.617-.088-.176-.795-1.918-1.09-2.625-.287-.692-.578-.598-.795-.608-.207-.01-.442-.012-.676-.012-.235 0-.617.088-.94.442-.325.352-1.238 1.207-1.238 2.945s1.267 3.418 1.445 3.652c.176.236 2.496 3.813 6.047 5.348.844.363 1.504.582 2.016.746.848.27 1.62.23 2.23.14.68-.1 2.086-.852 2.38-1.676.295-.824.295-1.53.207-1.676-.088-.148-.324-.236-.676-.414z"/></svg>
-    </a>
 
     <!-- ══ HERO ══ -->
     <section class="hero">
