@@ -130,8 +130,9 @@
         .aulas-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 44px; padding: 14px 28px 28px; }
         .aulas h4 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); margin: 12px 0 2px; }
         .aulas ul + h4 { margin-top: 26px; }
+        @media (max-width: 960px) { .aulas-grid > div + div { margin-top: 12px; } }
         .aulas h4 small { display: block; font-size: .88rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--cinza); margin-top: 2px; }
-        @media (min-width: 961px) { .aulas-grid { grid-template-rows: auto 1fr; } .aulas-grid > :nth-child(2) { grid-row: 1 / span 2; } .aulas-grid > :nth-child(3) { grid-column: 1; margin-top: 14px; } }
+        @media (min-width: 961px) { .aulas-grid { grid-template-rows: auto 1fr; } .aulas-grid > :nth-child(1) { grid-area: 1 / 1; } .aulas-grid > :nth-child(2) { grid-area: 1 / 2 / span 2 / auto; } .aulas-grid > :nth-child(3) { grid-area: 2 / 1; margin-top: 14px; } }
         .aulas li { padding: 7px 0; border-bottom: 1px solid var(--linha); font-size: .97rem; color: var(--cinza); }
         .aulas li b { color: var(--tinta); }
 
